@@ -123,7 +123,6 @@ class AvatarFachada:
         
         except Exception as e:
             return {"success": False, "message": str(e)}
-        
 
     def editar_avatar(self, id_avatar: int, novo_prompt: str):
         '''Edita o prompt e cria uma nova imagem correspondente'''
