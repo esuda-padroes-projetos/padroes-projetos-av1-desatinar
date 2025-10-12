@@ -119,11 +119,50 @@ class AvatarFachada:
             conexao.commit()
             conexao.close()
 
-            return {"sucess": True, "message": "Avatar criado com sucesso!"}
+            return {"success": True, "message": "Avatar criado com sucesso!"}
         
         except Exception as e:
-            return {"sucess": False, "message": str(e)}
+            return {"success": False, "message": str(e)}
         
+
+    def editar_avatar(self, id_avatar: int, novo_prompt: str):
+        '''Edita o prompt e cria uma nova imagem correspondente'''
+        try:
+            conexao = self._get_conexao_db()
+            avatar = conexao.execute(
+                'SELECT caminho_imagem FROM avatares WHERE id = ?', (id_avatar,)
+            ).fetchone()
+
+            if not avatar:
+                conexao.close()
+                return {"success": False, "message": "Avatar não encontrado."}
+            
+            caminho_antigo = os.path.join(os.path.dirname(__file__), avatar['caminho_imagem'])
+            if os.path.exists(caminho_antigo):
+                os.remove(caminho_antigo)
+
+            imagem_bytes = self._gerar_pixel_art(novo_prompt)
+            
+            nome_arquivo = f"avatar_{os.urandom(8).hex()}.png"
+            caminho_completo = os.path.join(DIR_IMAGEM, nome_arquivo)
+
+            with open(caminho_completo, 'wb') as arquivo:
+                arquivo.write(imagem_bytes)
+
+            caminho_relativo = f"static/imagens/{nome_arquivo}"
+
+            conexao.execute(
+                'UPDATE avatares SET prompt = ?, caminho_imagem = ?, WHERE id = ?',
+                (novo_prompt, caminho_relativo, id_avatar)
+            )
+            conexao.commit()
+            conexao.close()
+
+            return {"success": True, "message": "Avatar atualizado com sucesso!"}
+        
+        except Exception as e:
+            return {"success": False, "message": str(e)}
+
     def deletar_avatar(self, id_avatar: int):
         '''Remove um avatar e sua imagem do sistema'''
         conexao = self._get_conexao_db()
@@ -140,12 +179,7 @@ class AvatarFachada:
                 os.remove(caminho_completo)
 
             conexao.close()
-            return {"sucess": True, "message": "Avatar deletado com sucesso."}
+            return {"success": True, "message": "Avatar deletado com sucesso."}
         
         conexao.close()
-        return {"sucess": False, "message": "Avatar não encontrado."}
-        
-
-
-
-
+        return {"success": False, "message": "Avatar não encontrado."}
