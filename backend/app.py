@@ -20,6 +20,10 @@ def criar_avatar():
     resultado = fachada.criar_avatar(prompt=prompt)
     return jsonify(resultado), 200 if resultado['sucess'] else 500
 
+@app.route('/avatares/<int:id_avatar>', methods=['DELETE'])
+def deletar_avatar(id_avatar):
+    resultado = fachada.deletar_avatar(id_avatar)
+    return jsonify(resultado), 200 if resultado['sucess'] else 400
 
 
 
