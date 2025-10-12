@@ -2,6 +2,8 @@ import sqlite3
 import os
 import requests
 import random
+from dotenv import load_dotenv
+load_dotenv()
 
 CAMINHO_DB = '../database/avatares.db'
 DIR_IMAGEM = os.path.join(os.path.dirname(__file__), 'static/imagens')
