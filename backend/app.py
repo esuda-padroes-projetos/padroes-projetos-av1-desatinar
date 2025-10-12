@@ -18,14 +18,21 @@ def criar_avatar():
     if not prompt:
         return jsonify({"error": "Prompt é obrigatório"}), 400
     resultado = fachada.criar_avatar(prompt=prompt)
-    return jsonify(resultado), 200 if resultado['sucess'] else 500
+    return jsonify(resultado), 200 if resultado['success'] else 500
+
+@app.route('/avatares/<int:id_avatar>', methods=['PUT'])
+def editar_avatar(id_avatar):
+    novo_prompt = request.json.get('prompt')
+    if not novo_prompt:
+        return jsonify({"succes": False, "message": "Novo prompt é obrigatório"})
+    
+    resultado = fachada.editar_avatar(id_avatar=id_avatar, novo_prompt=novo_prompt)
+    return jsonify(resultado), 200 if resultado['success'] else 400
 
 @app.route('/avatares/<int:id_avatar>', methods=['DELETE'])
 def deletar_avatar(id_avatar):
     resultado = fachada.deletar_avatar(id_avatar)
-    return jsonify(resultado), 200 if resultado['sucess'] else 400
-
-
+    return jsonify(resultado), 200 if resultado['success'] else 400
 
 
 if __name__ == '__main__':
