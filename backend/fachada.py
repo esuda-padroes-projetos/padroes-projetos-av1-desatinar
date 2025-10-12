@@ -124,15 +124,15 @@ class AvatarFachada:
         except Exception as e:
             return {"sucess": False, "message": str(e)}
         
-    def deletar_avatar(self, avatar_id: int):
+    def deletar_avatar(self, id_avatar: int):
         '''Remove um avatar e sua imagem do sistema'''
         conexao = self._get_conexao_db()
         avatar = conexao.execute(
-            'SELECT caminho_imagem FROM avatares WHERE id = ?', (avatar_id,)
+            'SELECT caminho_imagem FROM avatares WHERE id = ?', (id_avatar,)
             ).fetchone()
         
         if avatar:
-            conexao.execute('DELETE FROM avatares WHERE id = ?', (avatar_id))
+            conexao.execute('DELETE FROM avatares WHERE id = ?', (id_avatar,))
             conexao.commit()
 
             caminho_completo = os.path.join(os.path.dirname(__file__), avatar['caminho_imagem'])
@@ -140,7 +140,7 @@ class AvatarFachada:
                 os.remove(caminho_completo)
 
             conexao.close()
-            return {"sucess": True, "message": "Avatar deleta com sucesso."}
+            return {"sucess": True, "message": "Avatar deletado com sucesso."}
         
         conexao.close()
         return {"sucess": False, "message": "Avatar não encontrado."}
