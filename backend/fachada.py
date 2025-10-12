@@ -152,7 +152,7 @@ class AvatarFachada:
             caminho_relativo = f"static/imagens/{nome_arquivo}"
 
             conexao.execute(
-                'UPDATE avatares SET prompt = ?, caminho_imagem = ?, WHERE id = ?',
+                'UPDATE avatares SET prompt = ?, caminho_imagem = ? WHERE id = ?',
                 (novo_prompt, caminho_relativo, id_avatar)
             )
             conexao.commit()
