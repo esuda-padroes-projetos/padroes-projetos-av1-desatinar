@@ -1,5 +1,6 @@
 # Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 
@@ -15,3 +16,8 @@ yarn-error.log*
 .vscode/
 .idea/
 .DS_Store
+
+# DB
+*.db
+
+.env
