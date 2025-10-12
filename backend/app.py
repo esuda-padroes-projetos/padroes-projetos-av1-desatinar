@@ -24,7 +24,7 @@ def criar_avatar():
 def editar_avatar(id_avatar):
     novo_prompt = request.json.get('prompt')
     if not novo_prompt:
-        return jsonify({"succes": False, "message": "Novo prompt é obrigatório"})
+        return jsonify({"success": False, "message": "Novo prompt é obrigatório"})
     
     resultado = fachada.editar_avatar(id_avatar=id_avatar, novo_prompt=novo_prompt)
     return jsonify(resultado), 200 if resultado['success'] else 400

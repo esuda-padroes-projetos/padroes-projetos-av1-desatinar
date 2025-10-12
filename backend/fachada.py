@@ -95,7 +95,12 @@ class AvatarFachada:
         conexao = self._get_conexao_db()
         avatares = conexao.execute('SELECT * FROM avatares ORDER BY id DESC').fetchall()
         conexao.close()
-        return [dict(a) for a in avatares]
+        lista = []
+        for a in avatares:
+            d = dict(a)
+            d['url_imagem'] = d.get('caminho_imagem', None)
+            lista.append(d)
+        return lista
     
     def criar_avatar(self, prompt: str):
         '''Cria um novo avatar com base em um prompt e salva no banco'''
@@ -119,8 +124,11 @@ class AvatarFachada:
             conexao.commit()
             conexao.close()
 
-            return {"success": True, "message": "Avatar criado com sucesso!"}
-        
+            return {
+                "success": True,
+                "message": "Avatar criado com sucesso!",
+                "url_imagem": caminho_relativo
+            }
         except Exception as e:
             return {"success": False, "message": str(e)}
 
